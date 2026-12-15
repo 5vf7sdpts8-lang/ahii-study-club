@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Chii Study Club · 小叽自习室",
+  "short_name": "小叽自习室",
+  "description": "梦核蕾丝风期末复习规划与粉色长耳兔陪伴自习室",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6E8EE",
+  "theme_color": "#F4E6EC",
+  "icons": [
+    {
+      "src": "./bunny-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./bunny-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

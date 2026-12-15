@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F4E6EC" />
+  <meta name="description" content="梦核蕾丝风期末复习规划与粉色长耳兔陪伴自习室" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./bunny-icon-192.png" />
+  <link rel="icon" type="image/png" href="./bunny-icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Chii自习室" />
+  <title>Chii Study Club · 小叽自习室</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-blush: #F6E8EE;
+      --bg-mist: #FAF7F9;
+      --lace-pink: #E6C7D5;
+      --ribbon-rose: #D18CA9;
+      --ribbon-deep: #9E637D;
+      --ink-dark: #2C2328;
+      --ink-muted: #6B5B64;
+      --glass-card: rgba(255, 250, 252, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Serif SC', sans-serif;
+      color: var(--ink-dark);
+      background-color: var(--bg-blush);
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.92) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(226, 190, 207, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(235, 208, 220, 0.65) 0%, transparent 55%),
+        linear-gradient(160deg, #FAF6F8 0%, #F2DFE8 48%, #EBD4DF 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+    }
+
+    /* 梦核柔光滤镜与水雾颗粒感 */
+    .dreamcore-mist {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(rgba(183, 132, 154, 0.14) 1px, transparent 0);
+      background-size: 22px 22px;
+      opacity: 0.7;
+    }
+
+    /* 蕾丝花边卡片容器 */
+    .lace-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 10px 30px -8px rgba(158, 99, 125, 0.16),
+        inset 0 0 24px rgba(255, 255, 255, 0.75);
+      position: relative;
+    }
+
+    .lace-card::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: inherit;
+      border: 1px dashed rgba(209, 140, 169, 0.42);
+      pointer-events: none;
+    }
+
+    /* 顶部与底部精细蕾丝花边条 */
+    .lace-trim-top {
+      height: 12px;
+      width: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12' viewBox='0 0 36 12'%3E%3Cpath d='M0 12 Q9 0 18 12 Q27 0 36 12 Z' fill='rgba(255,255,255,0.75)'/%3E%3Ccircle cx='9' cy='7' r='1.5' fill='%23D18CA9' fill-opacity='0.45'/%3E%3Ccircle cx='27' cy='7' r='1.5' fill='%23D18CA9' fill-opacity='0.45'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+    }
+
+    /* 浮动与光环呼吸动画 */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(1deg); }
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    .animate-chii-float {
+      animation: floatGentle 4.2s ease-in-out infinite;
+    }
+
+    .animate-halo {
+      animation: haloPulse 3.5s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* 丝带按钮 */
+    .ribbon-btn {
+      background: linear-gradient(135deg, #DFA3BC 0%, #C67E9D 100%);
+      color: #FFFBFD;
+      box-shadow: 0 6px 18px -4px rgba(198, 126, 157, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      transition: all 0.2s ease;
+    }
+
+    .ribbon-btn:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .ribbon-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(209, 140, 169, 0.35);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="pb-24 md:pb-12">
+  <div class="dreamcore-mist"></div>
+
+  <!-- 顶部蕾丝边装饰 -->
+  <div class="lace-trim-top sticky top-0 z-30 opacity-90"></div>
+
+  <!-- 主容器 -->
+  <div class="relative z-10 max-w-5xl mx-auto px-3.5 sm:px-6 pt-3 sm:pt-5">
+
+    <!-- 顶部状态栏 (参考第三张图结构) -->
+    <header class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-white/85 border border-pink-200/80 shadow-sm flex items-center justify-center text-pink-500">
+          <!-- 蝴蝶结与羽毛徽章 -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 12c-2.5-3-6.5-4-8-2s0 5 4 5c2 0 3.2-1.5 4-3zm0 0c2.5-3 6.5-4 8-2s0 5-4 5c-2 0-3.2-1.5-4-3z" fill="rgba(209,140,169,0.2)"/>
+            <path d="M10 13l-2 6m6-6l2 6" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif-editorial text-xl sm:text-2xl font-bold tracking-wide text-[#2C2328]">
+              Chii Study Club
+            </h1>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/80 border border-pink-200 text-[#9E637D] font-medium">
+              小叽自习室
+            </span>
+          </div>
+          <p id="header-date-display" class="text-xs text-[#6B5B64] flex items-center gap-1.5 mt-0.5">
+            <span>2026.12.15 星期二</span>
+            <span class="opacity-40">•</span>
+            <span class="italic font-serif-editorial">Dreamcore Lace Edition</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- 突击状态胶囊 -->
+        <button onclick="cycleMood()" class="px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-pink-200/90 text-xs font-medium text-[#864D66] shadow-sm flex items-center gap-1.5 transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="status-pill-text">突击备考模式</span>
+        </button>
+
+        <!-- 专注积分/羽毛币 -->
+        <div class="px-3 py-1.5 rounded-full bg-white/85 border border-pink-200/90 text-xs font-semibold text-[#9E637D] shadow-sm flex items-center gap-1" title="累计专注分钟数">
+          <!-- 右侧：小叽 (Chii) 蕾丝发带怀抱白兔立绘 + 对话气泡 -->
+          <div class="w-full sm:w-2/5 flex items-center justify-center sm:justify-end gap-3">
+            <div onclick="nextChiiQuote()" class="cursor-pointer group relative max-w-[195px] bg-white/90 hover:bg-white border border-pink-200 rounded-2xl p-3 shadow-sm transition">
+              <p id="chii-speech" class="text-xs leading-relaxed text-[#463840] font-medium">
+                “兔兔会一直陪着你哦…今晚18:30先从高数第1部分开始吧！”
+              </p>
+              <span class="block text-[10px] text-[#B07A92] mt-1 text-right">点击小叽切换鼓励 ↻</span>
+              <!-- 气泡小三角 -->
+              <div class="hidden sm:block absolute top-1/2 -right-2 -translate-y-1/2 w-3 h-3 bg-white border-t border-r border-pink-200 rotate-45"></div>
+            </div>
+
+            <!-- 定制《人型电脑天使心》小叽 (Chii) 蕾丝发带怀抱小白兔矢量插画 -->
+            <div onclick="nextChiiQuote()" class="cursor-pointer shrink-0 animate-chii-float select-none relative" title="点击粉色长耳兔切换鼓励语">
+              <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-gradient-to-b from-white/95 via-[#FDF4F8]/90 to-[#F3DCE7]/85 border-2 border-white shadow-[0_8px_22px_rgba(183,132,154,0.32)] flex items-center justify-center overflow-hidden relative">
+                <!-- 圆形内圈梦核蕾丝虚线框 -->
+                <div class="absolute inset-1.5 rounded-full border border-dashed border-pink-300/60 pointer-events-none"></div>
+
+                <img src="bunny-character.jpg" alt="粉色眼罩长耳兔玩偶" class="w-full h-full object-contain rounded-full relative z-10" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 日期快速切换条 (12月14日 - 12月23日) -->
+      <section class="lace-card rounded-2xl p-2.5">
+        <div class="flex items-center justify-between px-1 mb-2">
+          <span class="text-xs font-semibold text-[#7A5365] flex items-center gap-1">
+            <span>📅 突击日程时间轴</span>
+            <span class="text-[11px] font-normal text-[#9B828E]">(点击日期查看与打卡)</span>
+          </span>
+          <button onclick="selectDate('2026-12-15')" class="text-[11px] text-[#9E637D] hover:underline font-medium">
+            回到今天 (12/15)
+          </button>
+        </div>
+        <div id="date-pill-strip" class="flex gap-2 overflow-x-auto pb-1">
+          <!-- JS 动态渲染日期胶囊 -->
+        </div>
+      </section>
+
+      <!-- 双栏核心工作区 (严格对应第3张图左右布局) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+        <!-- 左栏 (7列)：当日/选定日学习任务清单 -->
+        <div class="lg:col-span-7 lace-card rounded-3xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-pink-200/60">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 id="selected-day-title" class="text-base sm:text-lg font-bold text-[#2C2328]">
+                  今日突击任务
+                </h2>
+                <span id="selected-day-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-pink-100 text-[#9E637D] font-medium">
+                  12月14日 周一
+                </span>
+              </div>
+              <p id="selected-day-subtitle" class="text-xs text-[#7D6A73] mt-0.5">
+                可用时段：18:30 – 22:00（共 3.5 小时 · 网课 + 消化）
+              </p>
+            </div>
+
+            <button onclick="openAddTaskModal()" class="px-3 py-1.5 rounded-full bg-white hover:bg-pink-50 border border-pink-200 text-xs font-semibold text-[#9E637D] shadow-xs transition shrink-0">
+              + 添加任务
+            </button>
+          </div>
+
+          <!-- 任务列表容器 -->
+          <div id="task-list-container" class="mt-3 space-y-2.5">
+            <!-- JS 动态生成 -->
+          </div>
+
+          <!-- 底部一键复制当日任务按钮 (对应第3张图底部按钮) -->
+          <div class="mt-4 pt-3 border-t border-pink-200/50">
+            <button onclick="copyDayTasks()" class="w-full py-2.5 px-4 rounded-2xl bg-white/85 hover:bg-white border border-pink-200/90 text-xs sm:text-sm font-medium text-[#6B4A59] shadow-xs flex items-center justify-center gap-2 transition">
+              <svg class="w-4 h-4 text-[#C67E9D]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+              </svg>
+              <span>复制当日全部学习任务</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 右栏 (5列)：进度追踪 + 下一场考试 + 劳逸结合休息卡片 -->
+        <div class="lg:col-span-5 space-y-4">
+
+          <!-- 卡片1：今日进度与番茄专注 (对应第3张图右上卡片) -->
+          <div class="lace-card rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-white/85 via-[#F8EBF1]/85 to-[#EED9E4]/85">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold text-[#2C2328] flex items-center gap-1.5">
+                <span class="text-[#C67E9D]">⏱</span>
+                <span id="progress-card-title">当日完成进度</span>
+              </span>
+              <span id="progress-fraction" class="font-serif-editorial text-lg font-bold text-[#9E637D]">
+                0 / 3
+              </span>
+            </div>
+
+            <!-- 蕾丝渐变进度条 -->
+            <div class="w-full h-3 rounded-full bg-white/90 border border-pink-200/80 p-0.5 overflow-hidden">
+              <div id="progress-bar-fill" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: linear-gradient(90deg, #E7B4C9 0%, #C67E9D 100%);"></div>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] text-[#6B5B64] mt-2">
+              <span id="planned-hours-text">预计学习：3h 10m</span>
+              <span id="completed-hours-text">已完成：0h 0m</span>
+            </div>
+
+            <div class="mt-3 p-2.5 rounded-2xl bg-white/70 border border-pink-200/60 text-xs text-[#594750] flex items-center justify-between">
+              <span class="truncate pr-2" id="next-task-hint">下一项：高等数学I 网课 第1部分</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-100 text-[#9E637D] shrink-0">待开始</span>
+            </div>
+
+            <button onclick="openPomodoroModal()" class="mt-3.5 w-full py-3 rounded-2xl ribbon-btn text-sm font-semibold flex items-center justify-center gap-2">
+              <span>▶ 开始小叽专注计时</span>
+            </button>
+          </div>
+
+          <!-- 卡片2：下一场核心考试倒计时 (对应第3张图右中卡片) -->
+          <div class="lace-card rounded-3xl p-4 sm:p-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-medium text-[#9E637D] block">下一场目标考试</span>
+                <h3 id="next-exam-name" class="text-base font-bold text-[#2C2328] mt-0.5">
+                  高等数学 I
+                </h3>
+                <p id="next-exam-meta" class="text-xs text-[#6B5B64] mt-1">
+                  2026-12-21 (周一) 14:30-16:30 · 四教407 · 8号座
+                </p>
+              </div>
+              <div class="text-right shrink-0 pl-2">
+                <span id="next-exam-days" class="font-serif-editorial text-2xl font-bold text-[#9E637D]">6天</span>
+                <span class="block text-[10px] text-[#8D7782]">网课6h+刷题</span>
+              </div>
+            </div>
+
+            <!-- 4门核心科目总进度条 -->
+            <div class="mt-3 pt-3 border-t border-pink-200/60 grid grid-cols-4 gap-1.5 text-center">
+              <div class="p-1.5 rounded-xl bg-white/75 border border-pink-100">
+                <span class="block text-[10px] text-[#6B5B64]">高数I</span>
+                <span class="text-xs font-bold text-[#9E637D]">6h课</span>
+              </div>
+              <div class="p-1.5 rounded-xl bg-white/75 border border-pink-100">
+                <span class="block text-[10px] text-[#6B5B64]">计导</span>
+                <span class="text-xs font-bold text-[#9E637D]">2h课</span>
+              </div>
+              <div class="p-1.5 rounded-xl bg-white/75 border border-pink-100">
+                <span class="block text-[10px] text-[#6B5B64]">线代</span>
+                <span class="text-xs font-bold text-[#9E637D]">6h课</span>
+              </div>
+              <div class="p-1.5 rounded-xl bg-white/75 border border-pink-100">
+                <span class="block text-[10px] text-[#6B5B64]">程序</span>
+                <span class="text-xs font-bold text-[#9E637D]">6h课</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 卡片3：劳逸结合 · 休闲时光卡片 (对应第3张图右下卡片) -->
+          <div class="lace-card rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-white/85 to-[#F3E5EC]/90">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm">🌙</span>
+                  <h3 class="text-sm font-bold text-[#2C2328]">劳逸结合 · 梦核充电站</h3>
+                </div>
+                <p id="rest-advice-text" class="text-xs text-[#5E4D56] mt-1 leading-relaxed">
+                  每看 1~1.5 小时网课务必起身喝水拉伸 15 分钟，22:00 准时关灯休息保证记忆固化。
+                </p>
+                <div class="mt-2 flex items-center gap-2 text-[11px] text-[#9E637D]">
+                  <span>✓ 周二/周三缓冲休整</span>
+                  <span>•</span>
+                  <span>✓ 周日全天免排课</span>
+                </div>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-white/90 border border-pink-200 flex items-center justify-center text-2xl shrink-0 shadow-xs">
+                🎀
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- 视图2：完整考试日程与考场座号表 (CALENDAR / EXAMS) -->
+    <section id="view-exams" class="hidden space-y-4">
+      <div class="lace-card rounded-3xl p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#2C2328]">
+              2026-2027 期末考试官方日程表
+            </h2>
+            <p class="text-xs text-[#6B5B64] mt-0.5">
+              已同步教务系统考试时间、考场地点与座位号（标粉为本次突击重点科目）
+            </p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-pink-100 text-[#9E637D] text-xs font-medium">
+            共 8 门 · 重点突击 4 门
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-pink-200 text-[#7A5365]">
+                <th class="py-2.5 px-3">复习策略</th>
+                <th class="py-2.5 px-3">课程名称</th>
+                <th class="py-2.5 px-3">考试时间</th>
+                <th class="py-2.5 px-3">考场地点</th>
+                <th class="py-2.5 px-3 text-center">座号</th>
+              </tr>
+            </thead>
+            <tbody id="exam-table-body" class="divide-y divide-pink-100/80">
+              <!-- JS 动态渲染 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图3：4门核心课网课(20h)与消化进度追踪 (COURSES) -->
+    <section id="view-courses" class="hidden space-y-4">
+      <div class="lace-card rounded-3xl p-4 sm:p-6">
+        <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#2C2328]">
+          零基础突击课程拆解总览
+        </h2>
+        <p class="text-xs text-[#6B5B64] mt-1 mb-4">
+          精准分配每门网课时长与对应习题消化模块，自动根据你的每日勾选同步完成度
+        </p>
+
+        <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- JS 动态渲染 4 门课程卡片 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图4：小叽陪伴与 PWA 离线使用说明 (COMPANION) -->
+    <section id="view-companion" class="hidden space-y-4">
+      <div class="lace-card rounded-3xl p-5 sm:p-7 text-center max-w-2xl mx-auto">
+        <div class="inline-block px-3 py-1 rounded-full bg-pink-100/80 text-[#9E637D] text-xs font-medium mb-3">
+          Persocom Study Companion · 人型电脑陪伴终端
+        </div>
+        <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#2C2328]">
+          “只要你在学习，小叽就会一直在。”
+        </h2>
+        <p class="text-xs sm:text-sm text-[#6B5B64] mt-2 leading-relaxed max-w-lg mx-auto">
+          本自习室已配置完整 <strong>PWA（渐进式 Web 应用）</strong> 架构，支持添加到手机桌面像原生 App 一样全屏沉浸运行，断网也能随时查看考场座号与勾选进度。
+        </p>
+
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-pink-200/80">
+            <h3 class="text-xs font-bold text-[#864D66] mb-1">🍎 iOS Safari 添加到主屏幕</h3>
+            <p class="text-xs text-[#5E4D56] leading-relaxed">
+              点击浏览器底部中间的 <strong>「分享」按钮</strong> → 向下滑动选择 <strong>「添加到主屏幕」</strong> → 即可获得梦核蕾丝图标的独立自习室 App。
+            </p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-pink-200/80">
+            <h3 class="text-xs font-bold text-[#864D66] mb-1">🤖 Android / Chrome 桌面安装</h3>
+            <p class="text-xs text-[#5E4D56] leading-relaxed">
+              点击右上角 <strong>「安装PWA」</strong> 按钮，或在浏览器菜单中选择 <strong>「安装应用 / 添加到主屏幕」</strong>。
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap justify-center gap-2.5">
+          <button onclick="triggerInstallPWA()" class="px-5 py-2.5 rounded-full ribbon-btn text-xs sm:text-sm font-semibold">安装到手机桌面</button>
+          <button onclick="openPomodoroModal()" class="px-5 py-2.5 rounded-full ribbon-btn text-xs sm:text-sm font-semibold">
+            启动 25 分钟番茄钟专注
+          </button>
+          <button onclick="resetAllProgress()" class="px-4 py-2.5 rounded-full bg-white/85 border border-pink-200 text-xs text-[#7D6A73] hover:text-rose-600">
+            重置所有打卡记录
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 底部导航栏 (参考第3张图底部多Tab栏) -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-md lace-card rounded-full px-2 py-1.5 shadow-lg">
+    <div class="grid grid-cols-4 gap-1 text-center">
+      <button onclick="switchTab('today')" id="nav-today" class="nav-tab py-1.5 px-2 rounded-full text-xs font-semibold bg-[#E8C5D5]/70 text-[#2C2328] flex flex-col sm:flex-row items-center justify-center gap-1 transition">
+        <span>🏠</span>
+        <span>今日日程</span>
+      </button>
+      <button onclick="switchTab('exams')" id="nav-exams" class="nav-tab py-1.5 px-2 rounded-full text-xs font-medium text-[#6B5B64] hover:bg-white/60 flex flex-col sm:flex-row items-center justify-center gap-1 transition">
+        <span>🗓️</span>
+        <span>考场座号</span>
+      </button>
+      <button onclick="switchTab('courses')" id="nav-courses" class="nav-tab py-1.5 px-2 rounded-full text-xs font-medium text-[#6B5B64] hover:bg-white/60 flex flex-col sm:flex-row items-center justify-center gap-1 transition">
+        <span>📖</span>
+        <span>网课进度</span>
+      </button>
+      <button onclick="switchTab('companion')" id="nav-companion" class="nav-tab py-1.5 px-2 rounded-full text-xs font-medium text-[#6B5B64] hover:bg-white/60 flex flex-col sm:flex-row items-center justify-center gap-1 transition">
+        <span>🪽</span>
+        <span>小叽PWA</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 番茄钟专注弹窗 -->
+  <div id="pomodoro-modal" class="fixed inset-0 z-50 hidden bg-[#2C2328]/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="lace-card rounded-3xl max-w-sm w-full p-6 text-center relative">
+      <button onclick="closePomodoroModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/80 text-[#6B5B64] hover:text-[#2C2328] flex items-center justify-center">
+        ✕
+      </button>
+      <span class="text-xs px-3 py-1 rounded-full bg-pink-100 text-[#9E637D] font-medium">
+        Chii Focus Timer · 沉浸自习
+      </span>
+      <h3 class="font-serif-editorial text-xl font-bold text-[#2C2328] mt-2">
+        小叽陪你一起看网课
+      </h3>
+
+      <!-- 计时圈 -->
+      <div class="my-5 mx-auto w-44 h-44 rounded-full bg-white/90 border-4 border-pink-200 shadow-inner flex flex-col items-center justify-center">
+        <span id="pomo-timer-display" class="font-serif-editorial text-4xl font-bold text-[#2C2328] tracking-wider">
+          25:00
+        </span>
+        <span id="pomo-mode-label" class="text-[11px] text-[#9E637D] mt-1">专注学习中</span>
+      </div>
+
+      <!-- 时长预设 -->
+      <div class="flex justify-center gap-2 mb-4">
+        <button onclick="setPomoMinutes(25)" class="px-3 py-1 rounded-full bg-white border border-pink-200 text-xs text-[#6B5B64] hover:bg-pink-50">25m 专注</button>
+        <button onclick="setPomoMinutes(45)" class="px-3 py-1 rounded-full bg-white border border-pink-200 text-xs text-[#6B5B64] hover:bg-pink-50">45m 网课</button>
+        <button onclick="setPomoMinutes(10)" class="px-3 py-1 rounded-full bg-white border border-pink-200 text-xs text-[#6B5B64] hover:bg-pink-50">10m 休息</button>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button id="pomo-toggle-btn" onclick="togglePomodoro()" class="flex-1 py-2.5 rounded-2xl ribbon-btn text-sm font-semibold">
+          开始计时
+        </button>
+        <button onclick="resetPomodoro()" class="px-4 py-2.5 rounded-2xl bg-white border border-pink-200 text-xs font-medium text-[#6B5B64]">
+          重置
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 添加自定义任务弹窗 -->
+  <div id="add-task-modal" class="fixed inset-0 z-50 hidden bg-[#2C2328]/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="lace-card rounded-3xl max-w-sm w-full p-5 relative">
+      <h3 class="font-bold text-base text-[#2C2328] mb-3">✨ 添加自定义复习任务</h3>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-[#6B5B64] mb-1">时间段 (例如 20:00 - 21:00)</label>
+          <input id="new-task-time" type="text" value="20:30 - 21:30" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-pink-200 focus:outline-none focus:border-pink-400" />
+        </div>
+        <div>
+          <label class="block text-[#6B5B64] mb-1">任务内容</label>
+          <input id="new-task-title" type="text" placeholder="例如：高数不定积分专项练习" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-pink-200 focus:outline-none focus:border-pink-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[#6B5B64] mb-1">所属科目</label>
+            <select id="new-task-subject" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-pink-200">
+              <option value="高等数学I">高等数学I</option>
+              <option value="线性代数">线性代数</option>
+              <option value="程序设计基础">程序设计基础</option>
+              <option value="计算机科学导论">计算机科学导论</option>
+              <option value="劳逸休息">劳逸休息</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[#6B5B64] mb-1">时长 (分钟)</label>
+            <input id="new-task-mins" type="number" value="60" min="10" max="240" class="w-full px-3 py-2 rounded-xl bg-white/90 border border-pink-200" />
+          </div>
+        </div>
+      </div>
+      <div class="mt-4 flex gap-2">
+        <button onclick="saveNewTask()" class="flex-1 py-2.5 rounded-xl ribbon-btn text-xs font-semibold">确认添加</button>
+        <button onclick="closeAddTaskModal()" class="px-4 py-2.5 rounded-xl bg-white border border-pink-200 text-xs text-[#6B5B64]">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toast-message" class="px-4 py-2 rounded-full bg-[#2C2328]/90 text-white text-xs shadow-lg backdrop-blur-md">
+      提示信息
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 完整考试信息与定制突击日程数据 (2026年12月)
+    // ==========================================
+    const EXAMS_DATA = [
+      { name: "高等数学I", date: "2026-12-21", day: "周一", time: "14:30-16:30", room: "四教407", seat: "8", priority: true, note: "6h网课 + 刷题消化" },
+      { name: "计算机科学导论", date: "2026-12-22", day: "周二", time: "09:00-11:00", room: "国际楼210", seat: "5", priority: true, note: "2h网课 + 概念消化" },
+      { name: "线性代数", date: "2026-12-22", day: "周二", time: "14:30-16:30", room: "国际楼602", seat: "11", priority: true, note: "6h网课 + 刷题消化" },
+      { name: "程序设计基础", date: "2026-12-23", day: "周三", time: "09:00-11:00", room: "国际楼210", seat: "5", priority: true, note: "6h网课 + 代码消化" },
+      { name: "英语写作I", date: "2026-12-23", day: "周三", time: "14:30-16:00", room: "国际楼210", seat: "24", priority: false, note: "暂不重点复习" },
+      { name: "思想道德与法治", date: "2026-12-24", day: "周四", time: "14:30-16:30", room: "二教203", seat: "4", priority: false, note: "暂不重点复习" },
+      { name: "英语阅读I", date: "2026-12-25", day: "周五", time: "09:00-11:00", room: "国际楼601", seat: "5", priority: false, note: "暂不重点复习" },
+      { name: "英语听力I", date: "2026-12-25", day: "周五", time: "14:30-15:30", room: "国际楼606", seat: "5", priority: false, note: "暂不重点复习" }
+    ];
+
+    // 严格遵守用户可用时间约束的突击日程表：
+    // - 12.14 (今天周一) 18:30-22:00
+    // - 12.15-12.16 缓冲休整日
+    // - 12.17 (周四) 15:30-22:00
+    // - 12.18 (周五) 全天突击 (劳逸结合)
+    // - 12.19 (周六) 全天突击至22:00 (劳逸结合)
+    // - 12.20 (周日) 没空/全天免排课
+    // - 12.21-12.23 考前冲刺与考试日
+    // 严格遵守用户可用时间约束的突击日程表 (以 2026-12-15 周二为今天)：
+    // - 12.15 (今天周二) 18:30-22:00
+    // - 12.16 (周三) 缓冲休整日
+    // - 12.17 (周四) 15:30-22:00
+    // - 12.18 (周五) 全天突击 (线代6h网课+消化+劳逸结合)
+    // - 12.19 (周六) 全天突击至22:00 (程序设计6h网课+消化+劳逸结合)
+    // - 12.20 (周日) 没空/全天免排课
+    // - 12.21-12.23 考前冲刺与考试日 (含12.21晚2h计导速通)
+    const INITIAL_SCHEDULE = {
+      "2026-12-15": {
+        label: "12/15",
+        weekday: "周二·今天",
+        title: "今日启航 · 高数破冰夜",
+        window: "可用时间：18:30 – 22:00（3.5小时 · 网课+消化）",
+        tag: "突击Day 1",
+        tasks: [
+          { id: "d15-1", time: "18:30 - 20:30", title: "高等数学I 网课 第1部分（极限与导数核心 · 2h）", subject: "高等数学I", type: "网课", mins: 120, done: false },
+          { id: "d15-2", time: "20:30 - 20:50", title: "眼部放松 & 喝温水听轻音乐休息 20 分钟", subject: "劳逸休息", type: "休息", mins: 20, done: false },
+          { id: "d15-3", time: "20:50 - 22:00", title: "高数第1部分基础例题独立消化（1h10m）", subject: "高等数学I", type: "刷题消化", mins: 70, done: false }
+        ]
+      },
+      "2026-12-16": {
+        label: "12/16",
+        weekday: "周三",
+        title: "缓冲蓄力日 · 迎接周四连续突击",
+        window: "今日自由安排 · 规律作息，为周四 15:30 突击储备精力",
+        tag: "缓冲日",
+        tasks: [
+          { id: "d16-1", time: "晚间自选", title: "整理高数/线代/程序设计网课讲义，轻度回顾昨晚笔记", subject: "劳逸休息", type: "准备", mins: 25, done: false }
+        ]
+      },
+      "2026-12-17": {
+        label: "12/17",
+        weekday: "周四",
+        title: "周四下午场 · 高数6h网课全完结 + 消化",
+        window: "可用时间：15:30 – 22:00（6.5小时 · 含晚饭休整）",
+        tag: "突击Day 2",
+        tasks: [
+          { id: "d17-1", time: "15:30 - 17:30", title: "高等数学I 网课 第2部分（中值定理与不定积分 · 2h）", subject: "高等数学I", type: "网课", mins: 120, done: false },
+          { id: "d17-2", time: "17:30 - 18:30", title: "晚饭时间 + 散步放空大脑", subject: "劳逸休息", type: "休息", mins: 60, done: false },
+          { id: "d17-3", time: "18:30 - 20:30", title: "高等数学I 网课 第3部分完结（定积分及应用 · 2h）", subject: "高等数学I", type: "网课", mins: 120, done: false },
+          { id: "d17-4", time: "20:45 - 22:00", title: "高数积分核心题型刷题消化与公式整理", subject: "高等数学I", type: "刷题消化", mins: 75, done: false }
+        ]
+      },
+      "2026-12-18": {
+        label: "12/18",
+        weekday: "周五",
+        title: "周五全天场 · 线性代数6h网课通关",
+        window: "09:00 – 22:00（分段高效学习 + 午晚双休劳逸结合）",
+        tag: "突击Day 3",
+        tasks: [
+          { id: "d18-1", time: "09:00 - 11:00", title: "线性代数 网课 第1部分（行列式与矩阵运算 · 2h）", subject: "线性代数", type: "网课", mins: 120, done: false },
+          { id: "d18-2", time: "11:10 - 12:10", title: "线代行列式与矩阵计算题刷题消化", subject: "线性代数", type: "刷题消化", mins: 60, done: false },
+          { id: "d18-3", time: "12:10 - 14:00", title: "午餐 + 午休小睡 40 分钟（恢复专注力）", subject: "劳逸休息", type: "休息", mins: 110, done: false },
+          { id: "d18-4", time: "14:00 - 16:00", title: "线性代数 网课 第2部分（向量组与线性方程组 · 2h）", subject: "线性代数", type: "网课", mins: 120, done: false },
+          { id: "d18-5", time: "16:15 - 17:15", title: "线代方程组求解与矩阵秩习题消化", subject: "线性代数", type: "刷题消化", mins: 60, done: false },
+          { id: "d18-6", time: "17:15 - 19:00", title: "晚饭休息 & 轻松娱乐时光", subject: "劳逸休息", type: "休息", mins: 105, done: false },
+          { id: "d18-7", time: "19:00 - 21:00", title: "线性代数 网课 第3部分完结（特征值与二次型 · 2h）", subject: "线性代数", type: "网课", mins: 120, done: false },
+          { id: "d18-8", time: "21:00 - 22:00", title: "线代全科题型模板梳理与错题消化", subject: "线性代数", type: "刷题消化", mins: 60, done: false }
+        ]
+      },
+      "2026-12-19": {
+        label: "12/19",
+        weekday: "周六",
+        title: "周六冲刺场 · 程序设计基础6h网课通关",
+        window: "09:00 – 22:00（周日没空，今天把程序设计完整拿下）",
+        tag: "突击Day 4",
+        tasks: [
+          { id: "d19-1", time: "09:00 - 11:00", title: "程序设计基础 网课 第1部分（语法/分支循环 · 2h）", subject: "程序设计基础", type: "网课", mins: 120, done: false },
+          { id: "d19-2", time: "11:10 - 12:10", title: "程序设计基础选择与阅读程序题消化", subject: "程序设计基础", type: "刷题消化", mins: 60, done: false },
+          { id: "d19-3", time: "12:10 - 14:00", title: "午餐 + 午休充电时光", subject: "劳逸休息", type: "休息", mins: 110, done: false },
+          { id: "d19-4", time: "14:00 - 16:00", title: "程序设计基础 网课 第2部分（数组与函数 · 2h）", subject: "程序设计基础", type: "网课", mins: 120, done: false },
+          { id: "d19-5", time: "16:15 - 17:15", title: "数组与函数经典编程题手写代码消化", subject: "程序设计基础", type: "刷题消化", mins: 60, done: false },
+          { id: "d19-6", time: "17:15 - 19:00", title: "晚饭休整 + 放松散步", subject: "劳逸休息", type: "休息", mins: 105, done: false },
+          { id: "d19-7", time: "19:00 - 21:00", title: "程序设计基础 网课 第3部分完结（指针/结构体 · 2h）", subject: "程序设计基础", type: "网课", mins: 120, done: false },
+          { id: "d19-8", time: "21:00 - 22:00", title: "高频代码模板整理 & 庆祝三大主科18h网课全部完结！", subject: "程序设计基础", type: "刷题消化", mins: 60, done: false }
+        ]
+      },
+      "2026-12-20": {
+        label: "12/20",
+        weekday: "周日",
+        title: "周日外出/事务日 · 完整免排课",
+        window: "你周日没空，小叽已为你清空所有学习任务，安心处理事务并早点休息 🎀",
+        tag: "周日免排",
+        tasks: [
+          { id: "d20-1", time: "全天", title: "周日事务处理与充分睡眠（周一迎接高数首战）", subject: "劳逸休息", type: "休息", mins: 60, done: false }
+        ]
+      },
+      "2026-12-21": {
+        label: "12/21",
+        weekday: "周一·考试",
+        title: "首战高数I + 晚间2h速通计导网课",
+        window: "上午高数冲刺复盘 → 14:30高数考试 → 晚上2h拿下计导",
+        tag: "考试日 1",
+        tasks: [
+          { id: "d21-1", time: "09:00 - 11:30", title: "高等数学I 考前冲刺刷题 + 核心公式与错题复盘", subject: "高等数学I", type: "刷题消化", mins: 150, done: false },
+          { id: "d21-2", time: "11:30 - 14:00", title: "午餐 + 午休闭目养神 + 提前前往四教407", subject: "劳逸休息", type: "休息", mins: 150, done: false },
+          { id: "d21-3", time: "14:30 - 16:30", title: "【正式考试】高等数学 I（四教407 · 8号座）", subject: "高等数学I", type: "考试", mins: 120, done: false },
+          { id: "d21-4", time: "19:00 - 21:00", title: "计算机科学导论 网课全刷（2小时完整速通）", subject: "计算机科学导论", type: "网课", mins: 120, done: false },
+          { id: "d21-5", time: "21:00 - 21:40", title: "计算机导论进制转换与核心概念速记消化", subject: "计算机科学导论", type: "刷题消化", mins: 40, done: false }
+        ]
+      },
+      "2026-12-22": {
+        label: "12/22",
+        weekday: "周二·双考",
+        title: "计导 & 线代双连考 + 晚间程序设计复盘",
+        window: "上午考计导 → 下午考线代 → 晚上3h程序设计考前真题演练",
+        tag: "考试日 2",
+        tasks: [
+          { id: "d22-1", time: "09:00 - 11:00", title: "【正式考试】计算机科学导论（国际楼210 · 5号座）", subject: "计算机科学导论", type: "考试", mins: 120, done: false },
+          { id: "d22-2", time: "11:30 - 13:45", title: "午餐小憩 + 线性代数考前公式与题型复盘", subject: "线性代数", type: "刷题消化", mins: 60, done: false },
+          { id: "d22-3", time: "14:30 - 16:30", title: "【正式考试】线性代数（国际楼602 · 11号座）", subject: "线性代数", type: "考试", mins: 120, done: false },
+          { id: "d22-4", time: "19:00 - 22:00", title: "程序设计基础 考前真题演练、编程大题模板与易错点复盘", subject: "程序设计基础", type: "刷题消化", mins: 180, done: false }
+        ]
+      },
+      "2026-12-23": {
+        label: "12/23",
+        weekday: "周三·收官",
+        title: "核心突击收官战 · 程序设计基础",
+        window: "09:00 拿下最后一门核心突击课！（后续英语/思政无需额外突击）",
+        tag: "考试日 3",
+        tasks: [
+          { id: "d23-1", time: "07:45 - 08:35", title: "程序设计基础易错语法与经典代码模板晨间速览", subject: "程序设计基础", type: "刷题消化", mins: 50, done: false },
+          { id: "d23-2", time: "09:00 - 11:00", title: "【正式考试】程序设计基础（国际楼210 · 5号座）", subject: "程序设计基础", type: "考试", mins: 120, done: false },
+          { id: "d23-3", time: "11:30 - 13:30", title: "4门核心突击课全部通关！吃顿大餐好好放松（下午14:30英语写作I按时赴考即可）", subject: "劳逸休息", type: "休息", mins: 120, done: false }
+        ]
+      }
+    };
+
+    const CHII_QUOTES = [
+      "“兔兔会一直陪着你哦…今晚18:30先从高数第1部分开始吧！”",
+      "“看网课的时候不要一直倍速走神呀，做两道例题消化一下才算学会呢~”",
+      "“周日你可以安心去忙自己的事，周四到周六小叽会帮你把节奏安排得满满当当！”",
+      "“累了的话就看看小叽，站起来伸个懒腰，喝口水再继续加油吧 🪽”",
+      "“四门课一共20小时网课，拆分到每天其实一点也不可怕，我们一定能过！”"
+    ];
+
+    // ==========================================
+    // 2. 状态管理与 localStorage 持久化
+    // ==========================================
+    const STORAGE_KEY = "chii_study_club_2026_12_15_v2";
+    let appState = {
+      selectedDate: "2026-12-15",
+      schedule: JSON.parse(JSON.stringify(INITIAL_SCHEDULE)),
+      focusMinutes: 0,
+      quoteIdx: 0,
+      moodIdx: 0
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.schedule) appState.schedule = parsed.schedule;
+          if (parsed.selectedDate && appState.schedule[parsed.selectedDate]) {
+            appState.selectedDate = parsed.selectedDate;
+          }
+          if (typeof parsed.focusMinutes === "number") appState.focusMinutes = parsed.focusMinutes;
+        }
+      } catch (e) {
+        console.warn("读取本地存储失败", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          selectedDate: appState.selectedDate,
+          schedule: appState.schedule,
+          focusMinutes: appState.focusMinutes
+        }));
+      } catch (e) {
+        console.warn("保存本地存储失败", e);
+      }
+    }
+
+    // ==========================================
+    // 3. 页面渲染逻辑
+    // ==========================================
+    function renderAll() {
+      renderDateStrip();
+      renderDayTasks();
+      renderRightCards();
+      renderExamTable();
+      renderCoursesOverview();
+      document.getElementById("focus-coins").textContent = `${appState.focusMinutes}m`;
+    }
+
+    function renderDateStrip() {
+      const strip = document.getElementById("date-pill-strip");
+      strip.innerHTML = "";
+      Object.keys(appState.schedule).forEach(dateKey => {
+        const dayObj = appState.schedule[dateKey];
+        const isSelected = dateKey === appState.selectedDate;
+        const total = dayObj.tasks.length;
+        const done = dayObj.tasks.filter(t => t.done).length;
+        const isAllDone = total > 0 && total === done;
+
+        const btn = document.createElement("button");
+        btn.onclick = () => selectDate(dateKey);
+        btn.className = `shrink-0 px-3 py-2 rounded-2xl border text-left transition flex flex-col items-center min-w-[68px] ${
+          isSelected
+            ? "bg-gradient-to-b from-[#E5A9C2] to-[#C981A0] text-white border-pink-300 shadow-sm"
+            : "bg-white/75 hover:bg-white text-[#4A3B43] border-pink-200/80"
+        }`;
+
+        btn.innerHTML = `
+          <span class="text-[10px] ${isSelected ? "text-pink-100" : "text-[#8C727F]"}">${dayObj.weekday}</span>
+          <span class="font-serif-editorial text-sm font-bold mt-0.5">${dayObj.label}</span>
+          <span class="text-[10px] mt-0.5 px-1.5 rounded-full ${
+            isSelected
+              ? "bg-white/25 text-white"
+              : isAllDone
+              ? "bg-emerald-100 text-emerald-700"
+              : "bg-pink-100/80 text-[#9E637D]"
+          }">
+            ${isAllDone ? "✓完成" : `${done}/${total}`}
+          </span>
+        `;
+        strip.appendChild(btn);
+      });
+    }
+
+    function getBadgeStyle(type) {
+      switch (type) {
+        case "网课":
+          return "bg-[#F3DCE7] text-[#8E4968] border-pink-200";
+        case "刷题消化":
+          return "bg-[#EAE3F6] text-[#5D4B8A] border-purple-200";
+        case "考试":
+          return "bg-rose-500 text-white border-rose-500 shadow-xs";
+        case "休息":
+          return "bg-emerald-50 text-emerald-700 border-emerald-200";
+        default:
+          return "bg-white text-[#6B5B64] border-pink-200";
+      }
+    }
+
+    function renderDayTasks() {
+      const dayObj = appState.schedule[appState.selectedDate];
+      document.getElementById("selected-day-title").textContent = dayObj.title;
+      document.getElementById("selected-day-badge").textContent = `${dayObj.label} · ${dayObj.weekday}`;
+      document.getElementById("selected-day-subtitle").textContent = dayObj.window;
+
+      const container = document.getElementById("task-list-container");
+      container.innerHTML = "";
+
+      dayObj.tasks.forEach((task, index) => {
+        const item = document.createElement("div");
+        item.className = `group p-3 rounded-2xl border transition flex items-start sm:items-center justify-between gap-2.5 ${
+          task.done
+            ? "bg-white/45 border-pink-200/50 opacity-75"
+            : "bg-white/85 hover:bg-white border-pink-200/90 shadow-2xs"
+        }`;
+
+        item.innerHTML = `
+          <div class="flex items-start sm:items-center gap-3 flex-1 min-w-0 cursor-pointer" onclick="toggleTaskDone('${task.id}')">
+            <button type="button" class="mt-0.5 sm:mt-0 w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 transition ${
+              task.done
+                ? "bg-[#C981A0] border-[#C981A0] text-white"
+                : "bg-white border-pink-300 group-hover:border-pink-400"
+            }">
+              ${task.done ? "✓" : ""}
+            </button>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-mono text-[11px] font-semibold text-[#8E5670] bg-pink-50 px-2 py-0.5 rounded-md border border-pink-100">
+                  ${task.time}
+                </span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full border font-medium ${getBadgeStyle(task.type)}">
+                  ${task.type}
+                </span>
+                <span class="text-[10px] text-[#8D7782]">${task.subject} · ${task.mins}m</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium mt-1 leading-snug ${
+                task.done ? "line-through text-[#8D7782]" : "text-[#2C2328]"
+              }">
+                ${task.title}
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="startTaskFocus('${task.title.replace(/'/g, "")}', ${task.mins})" title="开始专注此任务" class="w-7 h-7 rounded-full bg-pink-50 hover:bg-pink-100 text-[#9E637D] flex items-center justify-center text-xs transition">
+              ▶
+            </button>
+            <button onclick="deleteTask('${task.id}')" title="删除任务" class="w-7 h-7 rounded-full hover:bg-rose-50 text-[#B49CA8] hover:text-rose-500 flex items-center justify-center text-xs transition">
+              ✕
+            </button>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function renderRightCards() {
+      const dayObj = appState.schedule[appState.selectedDate];
+      const total = dayObj.tasks.length;
+      const done = dayObj.tasks.filter(t => t.done).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      document.getElementById("progress-fraction").textContent = `${done} / ${total}`;
+      document.getElementById("progress-bar-fill").style.width = `${pct}%`;
+
+      const totalMins = dayObj.tasks.filter(t => t.type !== "休息").reduce((acc, t) => acc + t.mins, 0);
+      const doneMins = dayObj.tasks.filter(t => t.type !== "休息" && t.done).reduce((acc, t) => acc + t.mins, 0);
+
+      document.getElementById("planned-hours-text").textContent = `有效学习：${formatMins(totalMins)}`;
+      document.getElementById("completed-hours-text").textContent = `已完成：${formatMins(doneMins)}`;
+
+      const nextTask = dayObj.tasks.find(t => !t.done);
+      document.getElementById("next-task-hint").textContent = nextTask
+        ? `下一项：${nextTask.title}`
+        : "太棒啦！当日计划已全部清空 ✨";
+    }
+
+    function renderExamTable() {
+      const tbody = document.getElementById("exam-table-body");
+      tbody.innerHTML = "";
+      EXAMS_DATA.forEach(exam => {
+        const tr = document.createElement("tr");
+        tr.className = exam.priority ? "bg-white/75 font-medium" : "bg-white/30 text-[#8D7782]";
+        tr.innerHTML = `
+          <td class="py-2.5 px-3">
+            ${
+              exam.priority
+                ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-100 text-[#9E637D] text-[11px] font-semibold">★ 核心突击</span>`
+                : `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 text-[11px]">暂不复习</span>`
+            }
+          </td>
+          <td class="py-2.5 px-3 font-bold ${exam.priority ? "text-[#2C2328]" : ""}">${exam.name}</td>
+          <td class="py-2.5 px-3 font-mono text-xs">${exam.date} (${exam.day}) ${exam.time}</td>
+          <td class="py-2.5 px-3">${exam.room}</td>
+          <td class="py-2.5 px-3 text-center">
+            <span class="px-2 py-0.5 rounded-md ${exam.priority ? "bg-[#9E637D] text-white font-bold" : "bg-gray-200/70 text-gray-600"}">
+              ${exam.seat}号
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderCoursesOverview() {
+      const subjects = [
+        { name: "高等数学 I", videoHours: 6, examInfo: "12月21日 14:30 · 四教407 (8号座)", color: "from-pink-200/70 to-rose-100/70" },
+        { name: "计算机科学导论", videoHours: 2, examInfo: "12月22日 09:00 · 国际楼210 (5号座)", color: "from-purple-200/60 to-pink-100/70" },
+        { name: "线性代数", videoHours: 6, examInfo: "12月22日 14:30 · 国际楼602 (11号座)", color: "from-rose-200/70 to-pink-100/70" },
+        { name: "程序设计基础", videoHours: 6, examInfo: "12月23日 09:00 · 国际楼210 (5号座)", color: "from-fuchsia-200/60 to-pink-100/70" }
+      ];
+
+      const grid = document.getElementById("courses-grid");
+      grid.innerHTML = "";
+
+      subjects.forEach(sub => {
+        let videoTotal = 0, videoDone = 0, pracTotal = 0, pracDone = 0;
+        Object.values(appState.schedule).forEach(day => {
+          day.tasks.forEach(t => {
+            if (t.subject === sub.name) {
+              if (t.type === "网课") {
+                videoTotal += t.mins;
+                if (t.done) videoDone += t.mins;
+              } else if (t.type === "刷题消化") {
+                pracTotal += t.mins;
+                if (t.done) pracDone += t.mins;
+              }
+            }
+          });
+        });
+
+        const totalAll = videoTotal + pracTotal;
+        const doneAll = videoDone + pracDone;
+        const pct = totalAll > 0 ? Math.round((doneAll / totalAll) * 100) : 0;
+
+        const card = document.createElement("div");
+        card.className = `p-4 rounded-2xl bg-gradient-to-br ${sub.color} border border-white shadow-xs`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-bold text-base text-[#2C2328]">${sub.name}</h3>
+              <p class="text-[11px] text-[#6B5B64] mt-0.5">${sub.examInfo}</p>
+            </div>
+            <span class="font-serif-editorial text-xl font-bold text-[#9E637D]">${pct}%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/85 mt-3 overflow-hidden">
+            <div class="h-full bg-[#C67E9D] rounded-full transition-all" style="width: ${pct}%"></div>
+          </div>
+          <div class="mt-2.5 flex justify-between text-[11px] text-[#594750]">
+            <span>📺 网课 (${sub.videoHours}h)：${formatMins(videoDone)} / ${formatMins(videoTotal)}</span>
+            <span>✍️ 消化：${formatMins(pracDone)} / ${formatMins(pracTotal)}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function formatMins(m) {
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      if (h === 0) return `${rem}m`;
+      if (rem === 0) return `${h}h`;
+      return `${h}h ${rem}m`;
+    }
+
+    // ==========================================
+    // 4. 交互操作与复制功能
+    // ==========================================
+    function selectDate(dateKey) {
+      appState.selectedDate = dateKey;
+      saveState();
+      renderAll();
+    }
+
+    function toggleTaskDone(taskId) {
+      const dayObj = appState.schedule[appState.selectedDate];
+      const task = dayObj.tasks.find(t => t.id === taskId);
+      if (task) {
+        task.done = !task.done;
+        saveState();
+        renderAll();
+        if (task.done) {
+          showToast("打卡成功！小叽为你鼓掌 🪽");
+        }
+      }
+    }
+
+    function deleteTask(taskId) {
+      const dayObj = appState.schedule[appState.selectedDate];
+      dayObj.tasks = dayObj.tasks.filter(t => t.id !== taskId);
+      saveState();
+      renderAll();
+      showToast("已移除该任务");
+    }
+
+    function openAddTaskModal() {
+      document.getElementById("add-task-modal").classList.remove("hidden");
+    }
+
+    function closeAddTaskModal() {
+      document.getElementById("add-task-modal").classList.add("hidden");
+    }
+
+    function saveNewTask() {
+      const time = document.getElementById("new-task-time").value.trim() || "自选时间";
+      const title = document.getElementById("new-task-title").value.trim();
+      const subject = document.getElementById("new-task-subject").value;
+      const mins = parseInt(document.getElementById("new-task-mins").value, 10) || 45;
+
+      if (!title) {
+        showToast("请输入任务内容哦~");
+        return;
+      }
+
+      const type = subject === "劳逸休息" ? "休息" : "刷题消化";
+      appState.schedule[appState.selectedDate].tasks.push({
+        id: "custom-" + Date.now(),
+        time,
+        title,
+        subject,
+        type,
+        mins,
+        done: false
+      });
+
+      document.getElementById("new-task-title").value = "";
+      closeAddTaskModal();
+      saveState();
+      renderAll();
+      showToast("已添加到当日复习清单 ✨");
+    }
+
+    function copyDayTasks() {
+      const dayObj = appState.schedule[appState.selectedDate];
+      const lines = [
+        `🎀 Chii Study Club · ${dayObj.label} (${dayObj.weekday})`,
+        `📌 ${dayObj.title}`,
+        ...dayObj.tasks.map(t => `${t.done ? "✅" : "⬜"} [${t.time}] ${t.title} (${t.subject})`)
+      ];
+      const text = lines.join("\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("已复制当日学习清单，可直接粘贴到微信/备忘录！");
+      } catch (err) {
+        showToast("复制失败，请手动长按复制");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function nextChiiQuote() {
+      appState.quoteIdx = (appState.quoteIdx + 1) % CHII_QUOTES.length;
+      document.getElementById("chii-speech").textContent = CHII_QUOTES[appState.quoteIdx];
+    }
+
+    function cycleMood() {
+      const modes = ["突击备考模式", "网课沉浸模式", "刷题消化模式", "小叽陪伴模式"];
+      appState.moodIdx = (appState.moodIdx + 1) % modes.length;
+      document.getElementById("status-pill-text").textContent = modes[appState.moodIdx];
+    }
+
+    function switchTab(tabName) {
+      ["today", "exams", "courses", "companion"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add("hidden");
+        const navBtn = document.getElementById(`nav-${v}`);
+        navBtn.classList.remove("bg-[#E8C5D5]/70", "text-[#2C2328]", "font-semibold");
+        navBtn.classList.add("text-[#6B5B64]", "font-medium");
+      });
+
+      document.getElementById(`view-${tabName}`).classList.remove("hidden");
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      activeBtn.classList.add("bg-[#E8C5D5]/70", "text-[#2C2328]", "font-semibold");
+      activeBtn.classList.remove("text-[#6B5B64]", "font-medium");
+    }
+
+    function resetAllProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState.schedule = JSON.parse(JSON.stringify(INITIAL_SCHEDULE));
+      appState.focusMinutes = 0;
+      renderAll();
+      showToast("已恢复初始复习计划");
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-message").textContent = msg;
+      box.classList.remove("opacity-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add("opacity-0");
+      }, 2400);
+    }
+
+    // ==========================================
+    // 5. 番茄钟计时器逻辑
+    // ==========================================
+    let pomoSeconds = 25 * 60;
+    let pomoRunning = false;
+    let pomoInterval = null;
+    let pomoInitialMins = 25;
+
+    function openPomodoroModal() {
+      document.getElementById("pomodoro-modal").classList.remove("hidden");
+    }
+
+    function closePomodoroModal() {
+      document.getElementById("pomodoro-modal").classList.add("hidden");
+    }
+
+    function startTaskFocus(taskTitle, mins) {
+      const focusMins = Math.min(mins, 45);
+      setPomoMinutes(focusMins);
+      document.getElementById("pomo-mode-label").textContent = `正在专注：${taskTitle.slice(0, 14)}...`;
+      openPomodoroModal();
+    }
+
+    function setPomoMinutes(m) {
+      clearInterval(pomoInterval);
+      pomoRunning = false;
+      pomoInitialMins = m;
+      pomoSeconds = m * 60;
+      document.getElementById("pomo-toggle-btn").textContent = "开始计时";
+      updatePomoDisplay();
+    }
+
+    function updatePomoDisplay() {
+      const mins = String(Math.floor(pomoSeconds / 60)).padStart(2, "0");
+      const secs = String(pomoSeconds % 60).padStart(2, "0");
+      document.getElementById("pomo-timer-display").textContent = `${mins}:${secs}`;
+    }
+
+    function togglePomodoro() {
+      if (pomoRunning) {
+        clearInterval(pomoInterval);
+        pomoRunning = false;
+        document.getElementById("pomo-toggle-btn").textContent = "继续计时";
+      } else {
+        pomoRunning = true;
+        document.getElementById("pomo-toggle-btn").textContent = "暂停";
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+            updatePomoDisplay();
+          } else {
+            clearInterval(pomoInterval);
+            pomoRunning = false;
+            appState.focusMinutes += pomoInitialMins;
+            saveState();
+            renderAll();
+            document.getElementById("pomo-toggle-btn").textContent = "开始计时";
+            showToast(`专注完成！获得 +${pomoInitialMins} 分钟羽毛记录 🪽`);
+          }
+        }, 1000);
+      }
+    }
+
+    function resetPomodoro() {
+      setPomoMinutes(pomoInitialMins);
+    }
+
+    // ==========================================
+    // 6. PWA 安装与离线缓存（需通过 HTTPS 或 localhost 访问）
+    // ==========================================
+    let deferredInstallPrompt = null;
+
+    function setupPWA() {
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {
+          console.info("Service Worker 暂不可用；可继续在线使用自习室。");
+        });
+      }
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+    }
+
+    async function triggerInstallPWA() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice.outcome === "accepted") {
+          showToast("正在安装「小叽自习室」到桌面 🎀");
+        }
+        deferredInstallPrompt = null;
+      } else {
+        switchTab("companion");
+        showToast("已为你打开主屏幕安装指引 ✨");
+      }
+    }
+
+    // 启动初始化
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderAll();
+      setupPWA();
+    });
+  </script>
+</body>
+</html>
